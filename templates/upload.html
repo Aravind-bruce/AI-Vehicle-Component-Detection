@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Terminal | MechVision AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #2563eb;
+            --blue-glow: rgba(37, 99, 235, 0.4);
+            --dark: #020617;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #ffffff;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* --- LEFT SIDE: THE VISION --- */
+        .vision-side {
+            width: 45%;
+            background: var(--dark);
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+        }
+
+        .vision-side::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+        }
+
+        .project-tag {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--blue);
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .vision-side h1 {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .quote {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #94a3b8;
+            font-style: italic;
+            max-width: 400px;
+            border-left: 3px solid var(--blue);
+            padding-left: 20px;
+        }
+
+        /* --- RIGHT SIDE: THE ACTION --- */
+        .action-side {
+            width: 55%;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .upload-zone {
+            position: relative;
+            background: #f8fafc;
+            border: 2px dashed #e2e8f0;
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--blue);
+            background: #f1f7ff;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .upload-zone svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+            fill: var(--blue);
+        }
+
+        .upload-zone h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .upload-zone p {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn-submit {
+            background: var(--dark);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            border: none;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--blue);
+            box-shadow: 0 10px 25px var(--blue-glow);
+            transform: scale(1.02);
+        }
+
+        .error-overlay {
+            color: #ef4444;
+            background: #fef2f2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Mobile Viewport Fix */
+        @media (max-width: 1100px) {
+            body { overflow-y: auto; flex-direction: column; }
+            .vision-side, .action-side { width: 100%; padding: 40px; }
+            .vision-side { clip-path: none; height: 40vh; }
+            .action-side { height: 60vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="vision-side">
+        <div class="project-tag">SYSTEMS_ENGINEERING_V.3</div>
+        <h1>Mech<br><span style="color: var(--blue);">Vision</span> AI</h1>
+        <div class="quote">
+            "Machine intelligence is the last invention that humanity will ever need to make, provided we teach it to understand the gears that drive our world."
+        </div>
+    </section>
+
+    <section class="action-side">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-overlay">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            
+            <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 11h3l-4 4-4-4h3V8h2v5z"/>
+                </svg>
+                <h3>Feed the Machine</h3>
+                <p>Drag and drop or click to upload mechanical blueprints or photographs.</p>
+                <input type="file" name="image" id="fileInput" onchange="updateLabel()" required>
+                <span id="fileName" style="font-family: 'JetBrains Mono'; color: var(--blue); font-weight: bold;"></span>
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn-submit">
+                <span>⚡</span> INITIALIZE SCAN
+            </button>
+        </form>
+
+        <p style="margin-top: 30px; text-align: center; color: #64748b; font-size: 14px;">
+            Need real-time data? <a href="/detector/camera/" style="color: var(--blue); font-weight: 700; text-decoration: none;">Launch Live Optic Feed</a>
+        </p>
+    </section>
+
+    <script>
+        function updateLabel() {
+            const input = document.getElementById('fileInput');
+            const name = document.getElementById('fileName');
+            name.innerText = input.files[0] ? "Selected: " + input.files[0].name : "";
+        }
+    </script>
+</body>
+</html>

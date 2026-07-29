@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Stream | MechVision AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #020617;
+            --slate: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --max-width: 1200px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark);
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- STICKY NAV (Matching Dashboard) --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav h2 { font-family: 'Space Grotesk'; color: var(--primary); font-size: 22px; }
+
+        /* --- MAIN TERMINAL AREA --- */
+        .terminal-container {
+            flex: 1;
+            padding: 120px 5% 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-meta { text-align: center; margin-bottom: 40px; }
+        .header-meta span { font-family: 'JetBrains Mono'; color: var(--primary); letter-spacing: 5px; font-size: 12px; }
+        .header-meta h1 { font-family: 'Space Grotesk'; font-size: 42px; text-transform: uppercase; margin-top: 10px; }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: 'JetBrains Mono';
+            font-size: 11px;
+            margin-top: 15px;
+        }
+
+        .pulse-red {
+            width: 8px; height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        /* --- THE MONITOR FRAME --- */
+        .monitor-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background: #000;
+            padding: 15px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 50px rgba(37, 99, 235, 0.1);
+            position: relative;
+        }
+
+        .monitor-wrapper img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+            min-height: 400px;
+            background: #050505 url('https://i.gifer.com/ZZ5H.gif') center no-repeat; /* Professional loader */
+            background-size: 50px;
+        }
+
+        .terminal-id {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono';
+            font-size: 11px;
+            color: var(--slate);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 5%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            background: #000;
+            color: var(--slate);
+            font-size: 12px;
+        }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+        .btn-back {
+            margin-top: 40px;
+            text-decoration: none;
+            color: white;
+            font-family: 'JetBrains Mono';
+            font-size: 12px;
+            border: 1px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        .btn-back:hover { border-color: var(--primary); color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>MECHVISION.V3</h2>
+        <div style="font-family: 'JetBrains Mono'; font-size: 11px; color: var(--primary);">UPLINK_SECURE // {{ username|upper }}</div>
+    </nav>
+
+    <main class="terminal-container">
+        <div class="header-meta">
+            <span>NETWORK_HANDSHAKE_ACTIVE</span>
+            <h1>Neural Stream Feed</h1>
+            <div class="status-pill">
+                <div class="pulse-red"></div>
+                LIVE_CV_TELEMETRY
+            </div>
+        </div>
+
+        <div class="monitor-wrapper">
+            <img src="/detector/video-feed/" id="video-stream" alt="Searching for optics...">
+            
+            <div class="terminal-id">
+                <span>NODE_ID: MV-TERMINAL-01</span>
+                <span>LATENCY: ~40ms</span>
+                <span>MODEL: YOLOv8_INDUSTRIAL</span>
+            </div>
+        </div>
+
+        <a href="/detector/upload/" class="btn-back">← TERMINATE SESSION & RETURN</a>
+    </main>
+
+    <footer>
+        &copy; 2026 MECHVISION INTELLIGENCE SYSTEMS // ALL SENSORS ENCRYPTED
+    </footer>
+
+    <script>
+        // Emergency hardware reset script
+        const img = document.getElementById('video-stream');
+        img.onerror = function() {
+            console.log("Stream failed. Attempting hardware handshake...");
+            setTimeout(() => {
+                img.src = "/detector/video-feed/?" + new Date().getTime();
+            }, 3000);
+        };
+    </script>
+
+</body>
+</html>

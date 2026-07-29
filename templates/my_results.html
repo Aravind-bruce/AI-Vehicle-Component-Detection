@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive Terminal | MechVision AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --slate: #0f172a;
+            --bg: #ffffff;
+            --card-bg: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.05) 0px, transparent 50%);
+            min-height: 100vh;
+            padding: 60px 20px;
+            color: var(--slate);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--slate);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .stats-badge {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--slate);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* --- RESULTS GRID --- */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .asset-card {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .asset-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
+        }
+
+        /* Image Wrapper */
+        .img-box {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            opacity: 0.9;
+        }
+
+        .asset-card:hover .img-box img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        /* Info Content */
+        .card-body {
+            padding: 20px;
+        }
+
+        .component-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .prediction-text {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--slate);
+            margin-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        .conf-indicator {
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px 0;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            .results-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; align-items: flex-start; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Diagnostic Archive</h2>
+        <div class="stats-badge">
+            TOTAL_SCANS: {{ detections|length }}
+        </div>
+    </div>
+
+    <div class="results-grid">
+        {% for d in detections %}
+            <div class="asset-card">
+                <div class="img-box">
+                    <img src="{{ d.image.url }}" alt="Scan Record">
+                </div>
+                
+                <div class="card-body">
+                    <span class="component-label">Structural Analysis</span>
+                    
+                    <div class="prediction-text">
+                        {% if d.result.predictions %}
+                            {% for outer in d.result.predictions|slice:":1" %}
+                                {{ outer.predictions.0.class|default:outer.top|default:"Unidentified" }}
+                            {% endfor %}
+                        {% else %}
+                            Inconclusive
+                        {% endif %}
+                    </div>
+
+                    <div class="meta-info">
+                        <span>{{ d.uploaded_at|date:"d M Y" }}</span>
+                        {% if d.result.predictions %}
+                            <span class="conf-indicator">
+                                {{ d.display_confidence }}% MATCH
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <h3>No telemetry data found.</h3>
+                <p>Initialize a scan to populate the archive terminal.</p>
+                <br>
+                <a href="/detector/upload/" style="color: var(--primary); font-weight: 700; text-decoration: none;">Launch Scan Terminal →</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

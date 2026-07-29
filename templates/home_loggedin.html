@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center | MechVision Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-glow: rgba(37, 99, 235, 0.3);
+            --dark: #020617;
+            --slate: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --max-width: 1200px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark);
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- STICKY NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav h2 { font-family: 'Space Grotesk'; color: var(--primary); font-size: 24px; letter-spacing: -1px; }
+        
+        /* THE DYNAMIC NAVBAR LINKS */
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--slate);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-logout {
+            color: #ef4444 !important;
+            padding: 8px 16px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 50px;
+        }
+        .btn-logout:hover { background: rgba(239, 68, 68, 0.1); border-color: #ef4444; }
+
+        /* --- HERO VIEWPORT --- */
+        .hero-viewport {
+            height: 60vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(rgba(2, 6, 23, 0.4), var(--dark)), 
+                              url('https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content { text-align: center; max-width: 900px; padding: 0 20px; }
+        .hero-content span { font-family: 'JetBrains Mono'; color: var(--primary); letter-spacing: 8px; font-size: 12px; }
+        .hero-content h1 {
+            font-family: 'Space Grotesk';
+            font-size: clamp(40px, 8vw, 80px);
+            text-transform: uppercase;
+            margin-top: 15px;
+            line-height: 1;
+        }
+
+        /* --- MODULE GRID --- */
+        .section {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .grid-header { margin-bottom: 60px; border-left: 4px solid var(--primary); padding-left: 30px; }
+        .grid-header h2 { font-family: 'Space Grotesk'; font-size: 32px; text-transform: uppercase; }
+        .grid-header p { color: var(--slate); font-size: 16px; margin-top: 10px; }
+
+        .op-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .op-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 50px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .op-card:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+            transform: translateY(-8px);
+        }
+
+        .op-card h4 { font-family: 'JetBrains Mono'; color: var(--primary); font-size: 11px; margin-bottom: 20px; letter-spacing: 3px; }
+        .op-card h3 { font-family: 'Space Grotesk'; font-size: 26px; margin-bottom: 15px; }
+        .op-card p { color: var(--slate); font-size: 15px; line-height: 1.6; }
+
+        .status-dot {
+            margin-top: 30px;
+            font-family: 'JetBrains Mono';
+            font-size: 10px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- MEGA FOOTER --- */
+        .mega-footer {
+            background: #000;
+            border-top: 1px solid var(--border);
+            padding: 100px 5% 40px;
+            color: var(--slate);
+        }
+
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px;
+            max-width: var(--max-width); margin: 0 auto 80px;
+        }
+
+        .footer-brand h2 { font-family: 'Space Grotesk'; color: white; margin-bottom: 15px; }
+        .footer-col h4 { font-family: 'JetBrains Mono'; color: var(--primary); font-size: 11px; margin-bottom: 25px; text-transform: uppercase; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { text-decoration: none; color: var(--slate); font-size: 14px; transition: 0.3s; }
+        .footer-col ul li a:hover { color: white; padding-left: 8px; }
+
+        .system-status-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .status-row { display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 11px; margin-bottom: 10px; }
+
+        .footer-bottom {
+            max-width: var(--max-width); margin: 0 auto; padding-top: 40px;
+            border-top: 1px solid var(--border); display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>MECHVISION.V3</h2>
+        
+        <div class="nav-links">
+            <a href="/detector/upload/">Upload</a>
+            <a href="/detector/camera/">Camera</a>
+            <a href="/detector/live/">Live CV</a>
+            <a href="/chatbot/chat_home/">Chatbot</a>
+            <a href="/detector/dashboard/">Dashborad</a>
+            <a href="/detector/my-results/">My Results</a>
+            <span style="font-family: 'JetBrains Mono'; font-size: 11px; color: #4ade80; margin-left: 20px;">● {{ username|upper }}</span>
+            <a href="/account/logout/" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero-viewport">
+        <div class="hero-content">
+            <span>TERMINAL_SESSION_ACTIVE</span>
+            <h1>Diagnostic <br><span style="color: var(--primary);">Command</span> Center</h1>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="grid-header">
+            <h2>Operational Modules</h2>
+            <p>Select a specialized diagnostic handshake to begin component analysis.</p>
+        </div>
+
+        <div class="op-grid">
+            <a href="/detector/upload/" class="op-card">
+                <h4>[ MODULE_01 ]</h4>
+                <h3>Static Acquisition</h3>
+                <p>Initiate deep-layer neural scans on uploaded mechanical blueprints or photographs.</p>
+                <div class="status-dot">● SENSOR_STANDBY</div>
+            </a>
+
+            <a href="/detector/camera/" class="op-card">
+                <h4>[ MODULE_02 ]</h4>
+                <h3>Field Capture</h3>
+                <p>Access remote device camera for mobile component identification and diagnostic capture.</p>
+                <div class="status-dot">● OPTIC_LENS_READY</div>
+            </a>
+
+            <a href="/detector/live-camera/" class="op-card" style="border-left: 5px solid var(--primary);">
+                <h4>[ MODULE_03 ]</h4>
+                <h3>Neural Stream</h3>
+                <p>Establish a live video handshake for continuous object tracking and AR data overlays.</p>
+                <div class="status-dot">● STREAM_HIGH_PRIORITY</div>
+            </a>
+
+            <a href="/chatbot/chat_home/" class="op-card">
+                <h4>[ MODULE_04 ]</h4>
+                <h3>Technical Logic</h3>
+                <p>Consult the Llama 3 engineering core for torque specs, maintenance, and failure modes.</p>
+                <div class="status-dot">● LLM_LINK_STABLE</div>
+            </a>
+
+            <a href="/detector/my-results/" class="op-card">
+                <h4>[ MODULE_05 ]</h4>
+                <h3>Telemetry Archive</h3>
+                <p>Review historical scan data, diagnostic reports, and decimal-precision confidence logs.</p>
+                <div class="status-dot">● ARCHIVE_SECURE</div>
+            </a>
+        </div>
+    </section>
+
+    <footer class="mega-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>MECHVISION</h2>
+                <p>Industrial-grade component recognition through autonomous neural architecture.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Platform_Suite</h4>
+                <ul>
+                    <li><a href="/detector/upload/">Static Scan</a></li>
+                    <li><a href="/detector/live-camera/">Neural Stream</a></li>
+                    <li><a href="/chatbot/chat_home/">Engineering Bot</a></li>
+                    <li><a href="/detector/my-results/">Archive Access</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Technical_Documentation</h4>
+                <ul>
+                    <li><a href="#">System Specs</a></li>
+                    <li><a href="#">API Framework</a></li>
+                    <li><a href="#">Model Architecture</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Live Infrastructure</h4>
+                <div class="system-status-box">
+                    <div class="status-row"><span>Vision Cluster</span><span style="color: #4ade80;">● ONLINE</span></div>
+                    <div class="status-row"><span>LLM Engine</span><span style="color: #4ade80;">● ACTIVE</span></div>
+                    <div class="status-row"><span>Secure Database</span><span style="color: #4ade80;">● CONNECTED</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div style="font-size: 13px;">&copy; 2026 MechVision Intelligence Systems. All Rights Reserved.</div>
+            <div style="font-family: 'JetBrains Mono'; font-size: 11px; letter-spacing: 1px;">COIMBATORE_HUB // RELEASE_V3.1.4</div>
+        </div>
+    </footer>
+
+</body>
+</html>

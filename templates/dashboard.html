@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MechVision | AI Intelligence Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root { --primary: #2563eb; --dark: #020617; --border: rgba(255, 255, 255, 0.08); --slate: #64748b; --wave-bg: rgba(37, 99, 235, 0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--dark); 
+            color: white; 
+            height: 100vh; 
+            overflow: hidden; 
+            display: flex; 
+        }
+
+        /* NAVIGATION */
+        nav { 
+            position: fixed; top: 0; width: 100%; padding: 20px 5%; 
+            background: rgba(2,6,23,0.9); backdrop-filter: blur(10px); 
+            border-bottom: 1px solid var(--border); 
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000; 
+        }
+
+        /* LEFT PANEL (LOGS & IDENTITY) */
+        .left-panel { 
+            width: 50%; height: 100%; 
+            padding: 110px 30px 40px; 
+            overflow-y: auto; 
+            border-right: 1px solid var(--border); 
+            scrollbar-width: none;
+        }
+
+        /* RIGHT PANEL (ANALYTICS & WAVE) */
+        .right-panel { 
+            width: 50%; height: 100%; 
+            padding: 110px 30px 40px; 
+            overflow-y: auto; 
+            background: #010409; 
+            scrollbar-width: none;
+        }
+
+        /* IDENTITY CARD */
+        .user-id-card { background: rgba(37, 99, 235, 0.05); border: 1px solid var(--primary); border-radius: 12px; padding: 20px; margin-bottom: 30px; }
+        .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; }
+        .status-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; }
+        .id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .id-item label { font-size: 9px; font-family: 'JetBrains Mono'; color: var(--slate); letter-spacing: 1px; }
+        .id-item p { font-size: 14px; font-weight: 800; margin-top: 4px; }
+
+        /* REGISTRY TABLES */
+        .registry-container { background: rgba(255,255,255,0.01); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 35px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: rgba(255, 255, 255, 0.03); padding: 12px; font-size: 10px; font-family: 'JetBrains Mono'; color: var(--primary); text-align: left; }
+        td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 12px; }
+        
+        /* CONFIDENCE PROGRESS BAR */
+        .conf-track { width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; position: relative; margin-top: 4px; overflow: hidden; }
+        .conf-bar { height: 100%; background: var(--primary); box-shadow: 0 0 12px var(--primary); border-radius: 3px; transition: width 0.5s ease-in-out; }
+
+        /* ANALYTICS CARDS */
+        .chart-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 25px; }
+        .chart-title { font-size: 10px; font-family: 'JetBrains Mono'; color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; }
+
+        /* BUTTONS */
+        .btn-action { padding: 5px 12px; border-radius: 4px; font-size: 9px; font-weight: 800; border: none; cursor: pointer; text-decoration: none; color: white; background: var(--primary); }
+
+        #imgOverlay { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); justify-content: center; align-items: center; }
+        #imgOverlay img { max-width: 80%; max-height: 80%; border: 1px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2 style="font-weight: 800; color: var(--primary); letter-spacing: -1px;">MECHVISION.V3</h2>
+        <div style="font-family: 'JetBrains Mono'; font-size: 11px; color: var(--slate);">AUTH_SESSION: ACTIVE // UNIT_DATA_STREAM</div>
+    </nav>
+
+    <div class="left-panel">
+        <div class="user-id-card">
+            <div class="card-header">
+                <span class="status-dot"></span>
+                <h6 style="font-family: 'JetBrains Mono'; font-size: 10px; color: var(--primary);">SYSTEM_ACCESS_GRANTED</h6>
+            </div>
+            <div class="id-grid">
+                <div class="id-item"><label>OPERATOR USERNAME</label><p>{{ operator.username|upper }}</p></div>
+                <div class="id-item"><label>REGISTERED EMAIL</label><p style="color: var(--slate); font-size: 12px;">{{ operator.email }}</p></div>
+                <div class="id-item"><label>SESSION STATUS</label><p style="color: #10b981;">VERIFIED</p></div>
+                <div class="id-item"><label>TOTAL ANALYSES</label><p>{{ total_count }}</p></div>
+            </div>
+        </div>
+
+        <h5 style="margin-bottom: 15px; font-weight: 800; font-size: 11px; color: var(--primary);">01_LIVE_IMAGE_LOG [LAST_5_SCANS]</h5>
+        <div class="registry-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">SNO</th>
+                        <th style="width: 30%;">FILE_ID</th>
+                        <th style="width: 25%;">COMPONENT</th>
+                        <th style="width: 20%;">CONFIDENCE</th>
+                        <th style="width: 15%;">&nbsp; ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in scans %}
+                    <tr>
+                        <td style="color: var(--primary); font-family: 'JetBrains Mono'; font-weight: 800;">{{ item.sno }}</td>
+                        <td style="font-size: 10px; color: var(--slate); font-family: 'JetBrains Mono';">{{ item.file_name|truncatechars:15 }}</td>
+                        <td style="font-weight: 700;">{{ item.component|upper }}</td>
+                        <td>
+                            <div style="display: flex; flex-direction: column; gap: 4px;">
+                                <span style="font-size: 9px; font-family: 'JetBrains Mono'; color: var(--primary);">{{ item.confidence }}%</span>
+                                <div class="conf-track">
+                                    <div class="conf-bar" style="width: {{ item.confidence }}%;"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><button class="btn-action" onclick="showScan('{{ item.image_url }}')">PREVIEW</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h5 style="margin-bottom: 15px; font-weight: 800; font-size: 11px; color: #10b981;">02_TELEMETRY_ARCHIVE [REPORTS]</h5>
+        <div class="registry-container">
+            <table>
+                <thead>
+                    <tr><th>SNO</th><th>COMPONENT</th><th>DATE</th><th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ACTIONS</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in pdfs %}
+                    <tr>
+                        <td style="color: #10b981; font-family: 'JetBrains Mono';">{{ item.sno }}</td>
+                        <td style="font-weight: 700;">{{ item.component|upper }}</td>
+                        <td style="font-size: 10px; color: var(--slate);">{{ item.date }}</td>
+                        <td>
+                            <a href="{{ item.pdf_url }}" target="_blank" class="btn-action">OPEN</a>
+                            <a href="{{ item.pdf_url }}" download class="btn-action" style="background: #10b981; margin-left: 5px;">DOWNLOAD</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="right-panel">
+        
+        <div class="chart-card">
+            <h6 class="chart-title">COMPONENT_DISTRIBUTION_ANALYSIS</h6>
+            <div style="height: 250px;">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h6 class="chart-title">DETECTION_PRECISION_WAVE (CONFIDENCE_SCORE %)</h6>
+            <div style="height: 200px;">
+                <canvas id="waveChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card" style="background: linear-gradient(135deg, rgba(37,99,235,0.1), transparent);">
+            <h6 class="chart-title">OPERATIONAL_METRICS</h6>
+            <div style="display: flex; justify-content: space-around; padding: 10px 0;">
+                <div style="text-align: center;">
+                    <p style="font-size: 9px; color: var(--slate); font-family: 'JetBrains Mono';">SYSTEM_UPTIME</p>
+                    <p style="font-size: 20px; font-weight: 800; color: #10b981;">99.8%</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-size: 9px; color: var(--slate); font-family: 'JetBrains Mono';">AI_LATENCY</p>
+                    <p style="font-size: 20px; font-weight: 800;">42ms</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-size: 9px; color: var(--slate); font-family: 'JetBrains Mono';">TRL_LEVEL</p>
+                    <p style="font-size: 20px; font-weight: 800; color: var(--primary);">04</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imgOverlay" onclick="this.style.display='none'">
+        <img id="activeImg" src="">
+    </div>
+
+    <script>
+        function showScan(url) {
+            document.getElementById('imgOverlay').style.display = 'flex';
+            document.getElementById('activeImg').src = url;
+        }
+
+        // --- CHART JS CONFIGURATION ---
+
+        // 1. Component Doughnut Chart
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: {{ pie_labels|safe }},
+                datasets: [{
+                    data: {{ pie_data|safe }},
+                    backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'],
+                    borderColor: '#020617',
+                    borderWidth: 3,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 20, font: { size: 10, family: 'JetBrains Mono' } } }
+                }
+            }
+        });
+
+        // 2. Precision Wave Chart
+        const waveCtx = document.getElementById('waveChart').getContext('2d');
+        new Chart(waveCtx, {
+            type: 'line',
+            data: {
+                labels: {{ wave_labels|safe }},
+                datasets: [{
+                    label: 'Accuracy %',
+                    data: {{ wave_data|safe }},
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    fill: true,
+                    tension: 0.4, // This creates the "wave" effect
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#2563eb'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 9, family: 'JetBrains Mono' } } },
+                    x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9, family: 'JetBrains Mono' } } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</body>
+</html>

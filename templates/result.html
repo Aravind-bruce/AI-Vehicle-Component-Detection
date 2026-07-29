@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report | MechVision AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --blue: #2563eb;
+            --slate: #0f172a;
+            --border: #e2e8f0;
+            --bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--slate);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+            flex-wrap: wrap;
+        }
+
+        /* LEFT SIDE */
+
+        .stage {
+            flex: 1;
+            min-width: 400px;
+            background: var(--slate);
+            padding: 50px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .img-wrap {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        .img-wrap img {
+            width: 100%;
+            display: block;
+            transition: 0.5s;
+        }
+
+        .img-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        .badge-card {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 5px solid var(--blue);
+            color: white;
+        }
+
+        .badge-card h1 {
+            font-size: 36px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .badge-card p {
+            font-family: 'JetBrains Mono';
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* RIGHT SIDE */
+
+        .data-panel {
+            flex: 1.5;
+            min-width: 500px;
+            padding: 60px 80px;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .info-card:hover {
+            border-color: var(--blue);
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transform: translateX(5px);
+        }
+
+        .card-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .card-value {
+            font-size: 18px;
+            line-height: 1.8;
+            font-weight: 500;
+            padding-right: 55px;
+        }
+
+        /* SPEAKER BUTTON */
+
+        .speak-btn {
+
+            position: absolute;
+        
+            bottom: 15px;
+        
+            right: 15px;
+        
+            width: 25px;
+        
+            height: 25px;
+        
+            border: none;
+        
+            border-radius: 50%;
+        
+            background: white;
+        
+            display: flex;
+        
+            align-items: center;
+        
+            justify-content: center;
+        
+            cursor: pointer;
+        
+            transition: 0.3s;
+        
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+        
+        .speak-btn:hover {
+        
+            transform: scale(1.08);
+        
+            background: #eff6ff;
+        }
+        
+        .speak-btn img {
+        
+            pointer-events: none;
+        }
+
+        .btn-container {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: white;
+            box-shadow: 0 10px 20px rgba(37,99,235,0.2);
+        }
+
+        .btn-blue:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37,99,235,0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--border);
+            color: var(--dark);
+        }
+
+        /* LANGUAGE TOGGLE */
+
+        .language-toggle {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .lang-active {
+            background: var(--blue);
+            color: white;
+            box-shadow: 0 10px 20px rgba(37,99,235,0.2);
+        }
+
+        .lang-inactive {
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @keyframes reveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1000px) {
+
+            .stage {
+                height: auto;
+                position: static;
+                min-width: 100%;
+                padding: 30px;
+            }
+
+            .data-panel {
+                padding: 40px 20px;
+                min-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- LEFT PANEL -->
+
+    <div class="stage">
+
+        <div class="img-wrap">
+            <img src="{{ detection.image.url }}">
+        </div>
+
+        <div class="badge-card">
+            <h1>{{ component }}</h1>
+            <p>DIAGNOSTIC ACCURACY: {{ confidence }}%</p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="data-panel">
+
+        <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 40px; color: var(--slate);">
+            Mechanical Intelligence Report
+        </h2>
+
+        <!-- LANGUAGE TOGGLE -->
+
+        <div class="language-toggle">
+
+            <button
+                class="lang-btn {% if selected_language == 'english' %}lang-active{% else %}lang-inactive{% endif %}"
+                onclick="switchLanguage('english')"
+            >
+                English
+            </button>
+
+            <button
+                class="lang-btn {% if selected_language == 'tamil' %}lang-active{% else %}lang-inactive{% endif %}"
+                onclick="switchLanguage('tamil')"
+            >
+                தமிழ்
+            </button>
+
+        </div>
+
+        <!-- REPORT GRID -->
+
+        <div class="info-grid" id="reportGrid">
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="btn-container">
+
+            <button onclick="downloadPDF()" class="btn btn-blue">
+                📄 Export Report (PDF)
+            </button>
+
+            <a href="/detector/upload/" class="btn btn-outline">
+                🔄 Analyze New Scan
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // -----------------------------------
+    // ORIGINAL ENGLISH AI CONTENT
+    // -----------------------------------
+
+    const englishContent = `{{ ai_details|escapejs }}`;
+
+    let currentContent = englishContent;
+
+    const reportGrid = document.getElementById('reportGrid');
+
+    // -----------------------------------
+    // RENDER REPORT FUNCTION
+    // -----------------------------------
+
+    function renderReport(content) {
+
+        reportGrid.innerHTML = "";
+
+        const lines = content.split("\n");
+
+        let delay = 0;
+
+        lines.forEach(line => {
+
+            if (line.includes(":")) {
+
+                const [label, ...valueParts] = line.split(":");
+
+                const value = valueParts.join(":").trim();
+
+                if (value && value.length > 2) {
+
+                    const card = document.createElement('div');
+
+                    card.className = 'info-card';
+
+                    card.style.animation =
+                        `reveal 0.5s ease forwards ${delay}s`;
+
+                    card.innerHTML = `
+
+                        <span class="card-label">
+                            ${label.trim()}
+                        </span>
+
+                        <div class="card-value">
+                            ${value}
+                        </div>
+
+                       <button
+    class="speak-btn"
+    onclick="speakText(\`${label.trim()} : ${value}\`)"
+>
+
+    <img
+        width="15"
+        height="15"
+        src="https://img.icons8.com/ios-glyphs/30/speaker.png"
+        alt="speaker"
+    />
+
+</button>
+
+                    `;
+
+                    reportGrid.appendChild(card);
+
+                    delay += 0.08;
+                }
+            }
+
+        });
+    }
+
+    // -----------------------------------
+    // INITIAL ENGLISH RENDER
+    // -----------------------------------
+
+    renderReport(englishContent);
+
+    // -----------------------------------
+    // LANGUAGE SWITCH FUNCTION
+    // -----------------------------------
+
+    async function switchLanguage(lang) {
+
+        const buttons = document.querySelectorAll('.lang-btn');
+
+        buttons.forEach(btn => {
+
+            btn.classList.remove('lang-active');
+
+            btn.classList.add('lang-inactive');
+        });
+
+        // ENGLISH
+        if (lang === 'english') {
+
+            buttons[0].classList.remove('lang-inactive');
+
+            buttons[0].classList.add('lang-active');
+
+            currentContent = englishContent;
+
+            renderReport(englishContent);
+
+            return;
+        }
+
+        // TAMIL
+        buttons[1].classList.remove('lang-inactive');
+
+        buttons[1].classList.add('lang-active');
+
+        reportGrid.innerHTML = `
+            <div class="info-card" style="opacity:1; transform:none;">
+                <div class="card-value">
+                    Translating to Tamil...
+                </div>
+            </div>
+        `;
+
+        try {
+
+            const response = await fetch(
+                `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ta&dt=t&q=${encodeURIComponent(englishContent)}`
+            );
+
+            const data = await response.json();
+
+            let translatedText = "";
+
+            data[0].forEach(item => {
+
+                translatedText += item[0];
+            });
+
+            currentContent = translatedText;
+
+            renderReport(translatedText);
+
+        } catch (error) {
+
+            console.log(error);
+
+            reportGrid.innerHTML = `
+                <div class="info-card" style="opacity:1; transform:none;">
+                    <div class="card-value">
+                        Translation failed.
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    // -----------------------------------
+    // SPEAK FUNCTION
+    // -----------------------------------
+
+    function speakText(text) {
+
+        speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(text);
+
+        const tamilRegex = /[\u0B80-\u0BFF]/;
+
+        if (tamilRegex.test(text)) {
+
+            speech.lang = "ta-IN";
+
+        } else {
+
+            speech.lang = "en-US";
+        }
+
+        speech.rate = 1;
+
+        speech.pitch = 1;
+
+        speech.volume = 1;
+
+        speechSynthesis.speak(speech);
+    }
+
+    // -----------------------------------
+    // PDF DOWNLOAD FUNCTION
+    // -----------------------------------
+
+    function downloadPDF() {
+
+        const url =
+            `/detector/download-pdf/?detection_id={{ detection.id }}&component={{ component }}&details=${encodeURIComponent(currentContent)}`;
+
+        window.location.href = url;
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MechVision | Precision Industrial AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-glow: rgba(37, 99, 235, 0.3);
+            --dark: #020617;
+            --slate: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --max-width: 1200px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav h2 { font-family: 'Space Grotesk'; color: var(--primary); font-size: 24px; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            text-decoration: none; color: var(--slate);
+            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- HERO: CINEMATIC --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(rgba(2, 6, 23, 0.4), var(--dark)), 
+                              url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .hero-content { max-width: 1000px; padding: 0 20px; animation: fadeIn 1.2s ease-out; }
+        .hero-content span { font-family: 'JetBrains Mono'; color: var(--primary); letter-spacing: 10px; font-size: 12px; }
+        .hero-content h1 {
+            font-family: 'Space Grotesk';
+            font-size: clamp(50px, 10vw, 120px);
+            line-height: 0.85;
+            margin: 30px 0;
+            text-transform: uppercase;
+        }
+
+        /* --- MONITOR STRIP --- */
+        .monitor-strip {
+            background: white;
+            color: var(--dark);
+            padding: 80px 5%;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .monitor-box h4 { font-family: 'JetBrains Mono'; font-size: 11px; color: var(--primary); letter-spacing: 2px; }
+        .monitor-box h2 { font-size: 56px; font-weight: 800; }
+
+        /* --- TECHNICAL SECTIONS --- */
+        .section-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+            border-bottom: 1px solid var(--border);
+        }
+        .split-text { padding: 100px 10%; display: flex; flex-direction: column; justify-content: center; }
+        .split-image { background-size: cover; background-position: center; background-attachment: fixed; }
+        .split-text h2 { font-family: 'Space Grotesk'; font-size: 48px; margin-bottom: 25px; line-height: 1.1; }
+        .split-text p { color: var(--slate); font-size: 18px; margin-bottom: 40px; }
+
+        /* --- TABLE SECTION --- */
+        .table-section { padding: 100px 5%; max-width: var(--max-width); margin: 0 auto; }
+        .table-container {
+            width: 100%; border: 1px solid var(--border); border-radius: 20px;
+            overflow: hidden; background: rgba(255,255,255,0.02);
+        }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: rgba(37, 99, 235, 0.1); padding: 20px; font-family: 'JetBrains Mono'; font-size: 12px; color: var(--primary); }
+        td { padding: 20px; border-bottom: 1px solid var(--border); font-size: 15px; }
+
+        /* --- MID BREAK IMAGE --- */
+        .mid-image {
+            height: 60vh;
+            background-image: linear-gradient(rgba(2, 6, 23, 0.6), rgba(2, 6, 23, 0.6)), 
+                              url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* --- MEGA FOOTER --- */
+        .mega-footer {
+            background: #000;
+            border-top: 1px solid var(--border);
+            padding: 80px 5% 40px;
+            color: var(--slate);
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px;
+            max-width: var(--max-width); margin: 0 auto 60px;
+        }
+        .footer-brand h2 { font-family: 'Space Grotesk'; color: white; margin-bottom: 20px; letter-spacing: -1px; }
+        .footer-brand p { font-size: 14px; line-height: 1.8; max-width: 300px; }
+        .footer-col h4 { font-family: 'JetBrains Mono'; color: var(--primary); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { text-decoration: none; color: var(--slate); font-size: 14px; transition: 0.3s; }
+        .footer-col ul li a:hover { color: white; padding-left: 5px; }
+        .system-status { background: rgba(255, 255, 255, 0.03); padding: 25px; border-radius: 15px; border: 1px solid var(--border); }
+        .status-line { display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 11px; margin-bottom: 10px; }
+        .dot { color: #4ade80; }
+
+        .footer-bottom {
+            max-width: var(--max-width); margin: 0 auto; padding-top: 40px;
+            border-top: 1px solid var(--border); display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+
+        .btn-glow {
+            display: inline-block; padding: 18px 45px;
+            background: var(--primary); color: white;
+            text-decoration: none; border-radius: 50px;
+            font-weight: 800; text-transform: uppercase;
+            letter-spacing: 2px; transition: 0.3s;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+        .btn-glow:hover { transform: translateY(-5px); box-shadow: 0 0 40px var(--primary-glow); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .section-split { grid-template-columns: 1fr; }
+            .split-image { height: 40vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>MECHVISION.V3</h2>
+        <div class="nav-links">
+            <a href="#about">Telemetry</a>
+            <a href="#tech">Architecture</a>
+            <a href="/account/login/">Terminal</a>
+            <a href="/account/signup/" style="color: var(--primary);">Join</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span>CORE_NEURAL_OPERATIONS</span>
+            <h1>Autonomous <br><span style="color: var(--primary);">Industrial</span> <br> Insight</h1>
+            <p style="color: var(--slate); font-size: 20px; margin-bottom: 40px;">Integrated Computer Vision for the next generation of mechanical diagnostics.</p>
+            <a href="/account/signup/" class="btn-glow">Establish Terminal</a>
+        </div>
+    </section>
+
+    <div class="monitor-strip" id="about">
+        <div class="monitor-box">
+            <h4>NETWORK_CONFIDENCE</h4>
+            <h2>99.4%</h2>
+        </div>
+        <div class="monitor-box">
+            <h4>INFERENCE_LATENCY</h4>
+            <h2>~40ms</h2>
+        </div>
+        <div class="monitor-box">
+            <h4>OBJECT_REGISTRY</h4>
+            <h2>12K+</h2>
+        </div>
+    </div>
+
+    <div class="section-split">
+        <div class="split-text">
+            <h2>Explainable AI Architecture</h2>
+            <p>Our system doesn't just name the part; it explains the machine. By bridging Roboflow Vision with Llama 3 Technical Core, we provide failure modes, torque specs, and maintenance cycles instantly.</p>
+            <ul style="list-style: none; color: var(--primary); font-weight: 700; font-family: 'JetBrains Mono'; font-size: 14px;">
+                <li>>> REAL-TIME AR OVERLAYS</li>
+                <li>>> PREDICTIVE FAILURE MODELS</li>
+                <li>>> OEM COMPONENT CROSS-REF</li>
+            </ul>
+        </div>
+        <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?q=80&w=2000&auto=format&fit=crop');"></div>
+    </div>
+
+    <section class="table-section" id="tech">
+        <h2 style="font-family: 'Space Grotesk'; font-size: 40px; margin-bottom: 30px;">Terminal Specifications</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>PARAMETER</th><th>SPECIFICATION</th><th>STATUS</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Computer Vision Backbone</td><td>Roboflow YOLOv8-Custom</td><td style="color: #4ade80;">OPTIMIZED</td></tr>
+                    <tr><td>Linguistic Logic Core</td><td>Meta Llama 3.3 (Technical)</td><td style="color: #4ade80;">ACTIVE</td></tr>
+                    <tr><td>Reporting Engine</td><td>Autonomous PDF Streamer</td><td style="color: #4ade80;">STABLE</td></tr>
+                    <tr><td>Optic Feed Support</td><td>Live WebRTC / JPEG Stream</td><td style="color: #4ade80;">READY</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="mid-image">
+        <h2 style="font-family: 'Space Grotesk'; font-size: 5vw; text-transform: uppercase; letter-spacing: 15px;">Precision</h2>
+    </div>
+
+    <footer class="mega-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>MECHVISION</h2>
+                <p>Advancing mechanical diagnostics through neural architecture and explainable AI systems. Establishing the new standard for industrial visual telemetry.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="/detector/upload/">Manual Scan</a></li>
+                    <li><a href="/detector/live-camera/">Live Optic Feed</a></li>
+                    <li><a href="/chatbot/chat/">AI Chatbot</a></li>
+                    <li><a href="/detector/results/">Diagnostic Archive</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Technical</h4>
+                <ul>
+                    <li><a href="#">System Specs</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">Dataset Logs</a></li>
+                    <li><a href="#">Model Versioning</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Live Infrastructure</h4>
+                <div class="system-status">
+                    <div class="status-line"><span>Vision Cluster</span><span class="dot">● ONLINE</span></div>
+                    <div class="status-line"><span>LLM Engine</span><span class="dot">● ACTIVE</span></div>
+                    <div class="status-line"><span>Database Link</span><span class="dot">● SECURE</span></div>
+                    <div style="margin-top: 15px; font-size: 10px; opacity: 0.5; font-family: 'JetBrains Mono';">LAST_SYNC: 15 APR 2026</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="legal">&copy; 2026 MechVision Intelligence Systems. All Rights Reserved.</div>
+            <div class="social-links"><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Support</a></div>
+            <div style="font-family: 'JetBrains Mono'; font-size: 11px;">COIMBATORE_HUB // V3.1.4_RELEASE</div>
+        </div>
+    </footer>
+
+</body>
+</html>
