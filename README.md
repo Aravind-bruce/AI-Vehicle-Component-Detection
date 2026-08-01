@@ -144,20 +144,6 @@ AI-Powered Component Recognition is an Industry 4.0 solution developed to automa
 
 ---
 
-## Screenshots
-
-Add screenshots of:
-
-- Home Page
-- Image Upload
-- Live Camera Detection
-- Detection Result
-- Explainable AI Output
-- Dashboard
-- Analytics
-- PDF Report
-
----
 
 ## Author
 
